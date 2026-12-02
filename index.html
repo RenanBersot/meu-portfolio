@@ -3,138 +3,680 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Renan Bersot | Engenheiro de Software</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Renan Bersot | Engenharia de Software, Automação &amp; IA</title>
+    <meta name="description" content="Portfólio profissional de Renan Bersot — Graduando em Engenharia de Software na UVA e Técnico em Informática pelo ISERJ/FAETEC. Desenvolvimento, Python, Automação e IA.">
+    <meta property="og:title" content="Renan Bersot | Engenharia de Software, Automação &amp; IA">
+    <meta property="og:description" content="Graduando em Engenharia de Software (UVA) e Técnico em Informática (ISERJ/FAETEC). Projetos reais com Python, IA, OCR e JavaScript.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://renanbersotdev.vercel.app">
+    <meta property="og:locale" content="pt_BR">
+    <link rel="canonical" href="https://renanbersotdev.vercel.app">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b' stroke='%2338bdf8' stroke-width='3'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%23f8fafc'%3ERB%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Camadas de fundo arquitetural estilo Linear / Vercel -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-top" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-bottom" aria-hidden="true"></div>
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-    <header>
-        <nav>
-            <div class="logo">RENAN<span>.dev</span></div>
-            <div class="hamburger"><i class="fas fa-bars"></i></div>
-            <ul class="nav-links">
+    <header id="header">
+        <nav aria-label="Navegação principal">
+            <a href="#hero" class="logo" aria-label="Início - Renan Bersot">
+                <span class="logo-prompt">&gt;_</span>renan<span>.dev</span>
+            </a>
+
+            <ul class="nav-links" id="nav-links">
                 <li><a href="#sobre">Sobre</a></li>
-                <li><a href="#jornada">Jornada</a></li>
+                <li><a href="#stack">Stack</a></li>
                 <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#jornada">Jornada</a></li>
                 <li><a href="#contato">Contato</a></li>
             </ul>
+
+            <div class="nav-actions">
+                <a href="https://github.com/RenanBersot" target="_blank" rel="noopener noreferrer" class="nav-icon-link" aria-label="GitHub" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/renan-pereira-bersot-5aa557323/" target="_blank" rel="noopener noreferrer" class="nav-icon-link" aria-label="LinkedIn" title="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="curriculo-renan-bersot.pdf" target="_blank" rel="noopener noreferrer" class="btn-nav-outline" title="Visualizar Currículo em PDF">
+                    <i class="fas fa-file-lines"></i> CV
+                </a>
+                <a href="#contato" class="btn-nav">Falar comigo</a>
+                <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="nav-links">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
         </nav>
     </header>
 
-    <section id="hero">
-        <canvas id="bg-canvas"></canvas> 
-        <div class="hero-content">
-            <div class="profile-container">
-                <img src="perfil.jpg.jpeg" alt="Renan Bersot" class="profile-img">
-            </div>
-            <h1 class="reveal">Renan <span class="highlight">Bersot</span></h1>
-            <p class="reveal">Engenheiro de Software em formação na <b>UVA</b></p>
-            <div class="social-links reveal">
-                <a href="https://github.com/RenanBersot" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/renan-pereira-bersot-5aa557323/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-            </div>
-            <a href="#projetos" class="btn reveal">Explorar Portfólio</a>
-        </div>
-    </section>
+    <main>
+        <!-- HERO SECTION -->
+        <section id="hero">
+            <div class="hero-content">
+                <div class="status-pill reveal">
+                    <span class="status-dot"></span>
+                    <span>Disponível para Estágio &amp; Dev Júnior • Rio de Janeiro</span>
+                </div>
 
-    <section id="sobre" class="container">
-        <div class="glass-card reveal-up">
-            <h2><i class="fas fa-user-astronaut"></i> Sobre Mim</h2>
-            <p>Especialista técnico formado pelo <b>ISERJ/FAETEC</b> e atualmente graduando em Engenharia de Software na <b>UVA Tijuca</b>. Unindo a base sólida de infraestrutura e hardware com a paixão pelo desenvolvimento Full-Stack e Inteligência Artificial. Movido pela criação de sistemas eficientes e por resolver problemas complexos através de código limpo e arquitetura bem pensada.</p>
-        </div>
-    </section>
+                <div class="profile-wrapper reveal">
+                    <div class="profile-container">
+                        <img src="perfil.jpg.jpeg" alt="Foto de perfil de Renan Bersot" class="profile-img">
+                    </div>
+                </div>
 
-    <section id="jornada" class="container">
-        <h2><i class="fas fa-graduation-cap"></i> Formação e Certificados</h2>
-        <div class="timeline">
-            <div class="timeline-item reveal-left">
-                <h4>UVA - Engenharia de Software</h4>
-                <p>Graduação (2/8 Período) - Foco em arquitetura e algoritmos.</p>
-            </div>
-            <div class="timeline-item reveal-right">
-                <h4>FAETEC - Técnico em Informática</h4>
-                <p>Formação concluída em 2025 com 528h de estágio prático na Direção.</p>
-            </div>
-            <div class="timeline-item reveal-left">
-                <h4>Bervel Imóveis - Auxiliar de Escritório e Suporte de T.I.</h4>
-                <p>Atuação com suporte técnico de infraestrutura, desenvolvimento de automações e scripts para otimização de rotinas administrativas, além de gestão de fluxo de dados internos.</p>
-            </div>
-        </div>
-        
-        <div class="cert-grid">
-            <a href="https://drive.google.com/file/d/1inAhQwo3xBw4qnqQHKV7DF5G2HmFgdgo/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="cert-card reveal-up">
-                <i class="fas fa-brain"></i> IA (IBM/Cisco)
-            </a>
-            <a href="https://drive.google.com/file/d/1T19LrB8yDml1kSR-S36cmIB1cCMt4izO/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="cert-card reveal-up">
-                <i class="fas fa-database"></i> Modelagem (Bradesco)
-            </a>
-            <a href="https://drive.google.com/file/d/1vuBZ3Bd2lQRuthQfHPmmmRkCHUtOLutz/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="cert-card reveal-up">
-                <i class="fab fa-linux"></i> Linux (Cisco)
-            </a>
-            <a href="https://drive.google.com/file/d/19yRWxwNyHeC4nCU2aPlG8krJMesUBLWl/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="cert-card reveal-up">
-                <i class="fas fa-microchip"></i> Hardware (Cisco)
-            </a>
-            <a href="https://drive.google.com/file/d/1onVDzNdUK97GBSwGUCB3VDmxl2Z3oaJL/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-card reveal-up">
-                <i class="fas fa-microchip"></i> Barkus Educaçao Financeira (BlackRock)
-            </a>
-            <a href="https://drive.google.com/file/d/1F4AVrcOEZ-4EOBnuzszP45OviptiYp9G/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-card reveal-up">
-                <i class="fas fa-certificate"></i> Imersão em Engenharia de Software: DEV na Era da IA (Alura e Google for Startups)
-            </a>
-        </div>
-    </section>
+                <h1 class="hero-title reveal">
+                    Renan <span class="text-gradient">Bersot</span>
+                </h1>
 
-    <section id="projetos" class="container">
-        <h2><i class="fas fa-code"></i> Meus Projetos</h2>
-        <div class="grid-projetos">
-            <div class="card-projeto reveal-up">
-                <h3>TCC Ensino Técnico</h3>
-                <p>Trabalho de Conclusão de Curso desenvolvido para o Ensino Médio Técnico em Informática no ISERJ/FAETEC.</p>
-                <div class="tags"><span>TCC</span><span>Informática</span></div>
-                <a href="https://github.com/RenanBersot/TCCENSINOTECNICO" target="_blank" rel="noopener noreferrer" class="btn-git">GitHub <i class="fab fa-github"></i></a>
-            </div>
-            <div class="card-projeto reveal-up">
-                <h3>Automador de Recibos com Google Apps Script (Sheet2PDF)</h3>
-                <p>Um sistema de automação desenvolvido em JavaScript (Google Apps Script) para otimizar o fluxo financeiro de um estúdio. O script escuta edições em uma planilha do Google Sheets, gera um recibo em PDF estilizado com HTML/CSS e o organiza automaticamente em pastas estruturadas no Google Drive.</p>
-                <div class="tags"><span>Automação</span><span>JavaScript</span></div>
-                <a href="https://github.com/RenanBersot/AutoReceipt-Google-Apps-Script" target="_blank" rel="noopener noreferrer" class="btn-git">GitHub <i class="fab fa-github"></i></a>
-            </div>
-            <div class="card-projeto reveal-up">
-                <h3>Jogo do Adivinha</h3>
-                <p>Jogo interativo focado no aprimoramento da lógica de programação e estruturas condicionais.</p>
-                <div class="tags"><span>Game Dev</span><span>Java/JS</span></div>
-                <a href="https://github.com/RenanBersot/JogoDoAdivinha" target="_blank" rel="noopener noreferrer" class="btn-git">GitHub <i class="fab fa-github"></i></a>
-            </div>
-            <div class="card-projeto reveal-up">
-                <h3>Jogo da Velha</h3>
-                <p>Implementação do clássico Jogo da Velha para praticar a manipulação de matrizes e validação.</p>
-                <div class="tags"><span>Front-End</span><span>Algoritmos</span></div>
-                <a href="https://github.com/RenanBersot/JogoDaVelha" target="_blank" rel="noopener noreferrer" class="btn-git">GitHub <i class="fab fa-github"></i></a>
-            </div>
-            <div class="card-projeto reveal-up">
-                <h3>Pipeline de Conciliação com IA e OCR</h3>
-                <p>Sistema automatizado desenvolvido em Python (pdfplumber e Gemini API) para leitura de documentos, extração de dados via OCR e conciliação automática de pagamentos.</p>
-                <div class="tags"><span>Python</span><span>IA / Automação</span></div>
-                <a href="https://github.com/RenanBersot/automacao-scanner-condominios/tree/main" target="_blank" rel="noopener noreferrer" class="btn-git"><i class="fab fa-github"></i> GitHub</a>
-            </div>  
-        </div>
-    </section>
+                <p class="hero-role reveal">
+                    Engenharia de Software • Python, JavaScript &amp; Automação com IA
+                </p>
 
-    <section id="contato" class="container">
-        <div class="glass-card reveal-up">
-            <h2>Vamos Conversar?</h2>
-            <form id="form-contato" class="form-container">
-                <input type="text" id="nome" placeholder="Seu Nome" required>
-                <input type="email" id="email" placeholder="Seu E-mail" required>
-                <textarea id="mensagem" rows="5" placeholder="Sua Mensagem" required></textarea>
-                <button type="submit" class="btn" id="btn-enviar">Enviar Mensagem</button>
-            </form>
-        </div>
-    </section>
+                <p class="hero-description reveal">
+                    Graduando na <strong>UVA</strong> (3º/8º período) e Técnico em Informática pela <strong>ETE República (ISERJ/FAETEC)</strong>.
+                    Transformo processos manuais e desafios reais de negócio em aplicações web, scripts e automações inteligentes integradas a bancos de dados.
+                </p>
+
+                <div class="hero-actions reveal">
+                    <a href="#projetos" class="btn btn-primary">
+                        <span>Ver Projetos</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="curriculo-renan-bersot.pdf" download="Curriculo-Renan-Bersot.pdf" class="btn btn-secondary">
+                        <i class="fas fa-file-arrow-down"></i>
+                        <span>Baixar CV (PDF)</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/renan-pereira-bersot-5aa557323/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                        <i class="fab fa-linkedin"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://github.com/RenanBersot" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                        <i class="fab fa-github"></i>
+                        <span>GitHub</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 01. SOBRE MIM — BENTO GRID -->
+        <section id="sobre" class="section-container">
+            <div class="section-header reveal-up">
+                <span class="section-eyebrow">01 // PERFIL PROFISSIONAL</span>
+                <h2>Engenharia com base prática de ponta a ponta</h2>
+                <p class="section-subtitle">Da infraestrutura física e redes à automação inteligente com IA e código escalável.</p>
+            </div>
+
+            <div class="bento-grid">
+                <!-- Card Principal: Bio -->
+                <article class="bento-card bento-span-8 spotlight-card reveal-up">
+                    <div class="bento-icon"><i class="fas fa-terminal"></i></div>
+                    <h3>Sobre Mim</h3>
+                    <p>
+                        Técnico em Informática formado pela <strong>ETE República (ISERJ/FAETEC)</strong> e graduando em
+                        <strong>Engenharia de Software na UVA — Campus Tijuca</strong> (3/8 período). Uno experiência prática em
+                        suporte de TI, redes e hardware com atuação focada no desenvolvimento de aplicações web, scripts em
+                        <strong>Python e JavaScript</strong> e integração com bancos de dados.
+                    </p>
+                    <p class="mt-sm">
+                        No dia a dia profissional, desenvolvo e aplico automações para otimizar rotinas administrativas,
+                        conferência documental via OCR/IA e fluxos operacionais — unindo organização, pensamento analítico e entrega ágil.
+                    </p>
+                </article>
+
+                <!-- Card Métricas -->
+                <article class="bento-card bento-span-4 spotlight-card bento-metrics reveal-up">
+                    <span class="card-kicker">Em números</span>
+                    <div class="metrics-list">
+                        <div class="metric-item">
+                            <span class="metric-value">3º<small>/8</small></span>
+                            <span class="metric-label">Período de Eng. de Software (UVA)</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-value">528h</span>
+                            <span class="metric-label">Estágio prático concluído + atuação atual em TI</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-value">8+</span>
+                            <span class="metric-label">Certificações e cursos (IBM, Cisco, Google/Alura, Bradesco)</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card Diferenciais -->
+                <article class="bento-card bento-span-6 spotlight-card reveal-up">
+                    <div class="bento-card-top">
+                        <div class="bento-icon"><i class="fas fa-bolt"></i></div>
+                        <span class="card-badge">Competências</span>
+                    </div>
+                    <h3>Como agrego valor ao time</h3>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i><span>Automação de fluxos operacionais, planilhas, documentos PDF e OCR com IA</span></li>
+                        <li><i class="fas fa-check"></i><span>Gerenciamento de bancos de dados (MySQL / PostgreSQL) e modelagem relacional</span></li>
+                        <li><i class="fas fa-check"></i><span>Comunicação clara, trabalho multidisciplinar, proatividade e rápida adaptação</span></li>
+                    </ul>
+                </article>
+
+                <!-- Card Objetivo -->
+                <article class="bento-card bento-span-6 spotlight-card reveal-up">
+                    <div class="bento-card-top">
+                        <div class="bento-icon"><i class="fas fa-compass"></i></div>
+                        <span class="card-badge card-badge-emerald">Objetivo Atual</span>
+                    </div>
+                    <h3>O que estou buscando</h3>
+                    <p>
+                        Oportunidade como <strong>Desenvolvedor (Estágio ou Júnior)</strong> para aplicar meus conhecimentos em
+                        código, automação, banco de dados e arquitetura de software na geração de resultados reais para a equipe.
+                    </p>
+                    <div class="inline-meta">
+                        <span><i class="fas fa-location-dot"></i> Rio de Janeiro, RJ</span>
+                        <span><i class="fas fa-globe"></i> Inglês &amp; Espanhol (Básico)</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 02. STACK & HABILIDADES TÉCNICAS -->
+        <section id="stack" class="section-container">
+            <div class="section-header reveal-up">
+                <span class="section-eyebrow">02 // STACK &amp; FERRAMENTAS</span>
+                <h2>Habilidades Técnicas</h2>
+                <p class="section-subtitle">Linguagens, bancos de dados, automação e infraestrutura presentes no meu currículo e projetos.</p>
+            </div>
+
+            <div class="stack-grid">
+                <article class="bento-card spotlight-card reveal-up">
+                    <div class="stack-header">
+                        <div class="bento-icon"><i class="fas fa-code"></i></div>
+                        <div>
+                            <h3>Linguagens &amp; Web</h3>
+                            <span class="stack-sub">Front-end, Back-end &amp; Mobile</span>
+                        </div>
+                    </div>
+                    <div class="skill-pills">
+                        <span class="skill-pill skill-pill-highlight"><i class="fab fa-python"></i> Python</span>
+                        <span class="skill-pill skill-pill-highlight"><i class="fab fa-js"></i> JavaScript (ES6+)</span>
+                        <span class="skill-pill skill-pill-highlight"><i class="fab fa-java"></i> Java</span>
+                        <span class="skill-pill">C++</span>
+                        <span class="skill-pill"><i class="fab fa-android"></i> Kotlin</span>
+                        <span class="skill-pill"><i class="fab fa-html5"></i> HTML5</span>
+                        <span class="skill-pill"><i class="fab fa-css3-alt"></i> CSS3</span>
+                    </div>
+                </article>
+
+                <article class="bento-card spotlight-card reveal-up">
+                    <div class="stack-header">
+                        <div class="bento-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
+                        <div>
+                            <h3>Automação &amp; IA</h3>
+                            <span class="stack-sub">Produtividade &amp; LLMs</span>
+                        </div>
+                    </div>
+                    <div class="skill-pills">
+                        <span class="skill-pill skill-pill-highlight"><i class="fas fa-brain"></i> Google Gemini API</span>
+                        <span class="skill-pill skill-pill-highlight"><i class="fas fa-file-pdf"></i> OCR &amp; pdfplumber</span>
+                        <span class="skill-pill skill-pill-highlight"><i class="fas fa-gears"></i> Google Apps Script</span>
+                        <span class="skill-pill">Automação de Processos</span>
+                        <span class="skill-pill">Geração Dinâmica de PDF</span>
+                        <span class="skill-pill">Google Sheets &amp; Drive API</span>
+                    </div>
+                </article>
+
+                <article class="bento-card spotlight-card reveal-up">
+                    <div class="stack-header">
+                        <div class="bento-icon"><i class="fas fa-database"></i></div>
+                        <div>
+                            <h3>Banco de Dados &amp; Back-end</h3>
+                            <span class="stack-sub">Persistência &amp; Modelagem</span>
+                        </div>
+                    </div>
+                    <div class="skill-pills">
+                        <span class="skill-pill skill-pill-highlight">MySQL</span>
+                        <span class="skill-pill skill-pill-highlight"><i class="fas fa-bolt"></i> Supabase (PostgreSQL)</span>
+                        <span class="skill-pill">Modelagem de Dados</span>
+                        <span class="skill-pill">APIs REST</span>
+                        <span class="skill-pill">Conciliação Documental</span>
+                    </div>
+                </article>
+
+                <article class="bento-card spotlight-card reveal-up">
+                    <div class="stack-header">
+                        <div class="bento-icon"><i class="fas fa-server"></i></div>
+                        <div>
+                            <h3>Ferramentas, Deploy &amp; Redes</h3>
+                            <span class="stack-sub">DevOps, Ambientes &amp; Infraestrutura</span>
+                        </div>
+                    </div>
+                    <div class="skill-pills">
+                        <span class="skill-pill skill-pill-highlight"><i class="fab fa-git-alt"></i> Git &amp; GitHub</span>
+                        <span class="skill-pill skill-pill-highlight"><i class="fab fa-linux"></i> Linux</span>
+                        <span class="skill-pill">Vercel</span>
+                        <span class="skill-pill">VS Code</span>
+                        <span class="skill-pill">Android Studio</span>
+                        <span class="skill-pill">Cisco Packet Tracer (Redes)</span>
+                        <span class="skill-pill">Hardware &amp; Suporte TI</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 03. PROJETOS SELECIONADOS -->
+        <section id="projetos" class="section-container">
+            <div class="section-header section-header-row reveal-up">
+                <div>
+                    <span class="section-eyebrow">03 // PORTFÓLIO DE CÓDIGO</span>
+                    <h2>Projetos em Destaque</h2>
+                    <p class="section-subtitle">Soluções práticas de automação, Inteligência Artificial e fundamentos de engenharia.</p>
+                </div>
+
+                <div class="project-filters" role="tablist" aria-label="Filtrar projetos por categoria">
+                    <button class="filter-btn active" type="button" data-filter="todos" role="tab" aria-selected="true">Todos</button>
+                    <button class="filter-btn" type="button" data-filter="automacao" role="tab" aria-selected="false">IA &amp; Automação</button>
+                    <button class="filter-btn" type="button" data-filter="academico" role="tab" aria-selected="false">Acadêmicos &amp; Lógica</button>
+                </div>
+            </div>
+
+            <div class="projects-bento">
+                <!-- Projeto Destaque 1: IA + OCR -->
+                <article class="project-card project-featured spotlight-card reveal-up" data-category="automacao">
+                    <div class="project-top">
+                        <span class="project-badge badge-featured">
+                            <i class="fas fa-star"></i> Destaque • IA &amp; Python
+                        </span>
+                        <a href="https://github.com/RenanBersot/automacao-scanner-condominios/tree/main" target="_blank" rel="noopener noreferrer" class="project-icon-btn" aria-label="Abrir repositório Pipeline de Conciliação no GitHub">
+                            <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+
+                    <h3>Pipeline de Conciliação com IA e OCR</h3>
+                    <p>
+                        Sistema automatizado desenvolvido em <strong>Python</strong> (<code>pdfplumber</code> + <strong>Gemini API</strong>)
+                        para leitura inteligente de documentos financeiros, extração estruturada de dados via OCR e conciliação automática de pagamentos condominiais.
+                    </p>
+
+                    <div class="project-highlight-box">
+                        <span class="highlight-label">Impacto técnico:</span>
+                        <span>Substitui conferência manual de comprovantes por pipeline automatizado de extração e validação assistida por LLM.</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <div class="tags">
+                            <span>Python</span>
+                            <span>Gemini API</span>
+                            <span>pdfplumber</span>
+                            <span>OCR</span>
+                        </div>
+                        <a href="https://github.com/RenanBersot/automacao-scanner-condominios/tree/main" target="_blank" rel="noopener noreferrer" class="btn-project">
+                            <i class="fab fa-github"></i> Ver Código
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Projeto Destaque 2: Sheet2PDF -->
+                <article class="project-card project-featured spotlight-card reveal-up" data-category="automacao">
+                    <div class="project-top">
+                        <span class="project-badge badge-featured">
+                            <i class="fas fa-bolt"></i> Destaque • Caso Real
+                        </span>
+                        <a href="https://github.com/RenanBersot/AutoReceipt-Google-Apps-Script" target="_blank" rel="noopener noreferrer" class="project-icon-btn" aria-label="Abrir repositório Sheet2PDF no GitHub">
+                            <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+
+                    <h3>Automador de Recibos — Sheet2PDF</h3>
+                    <p>
+                        Automação em <strong>JavaScript (Google Apps Script)</strong> criada para otimizar o fluxo financeiro real de um estúdio.
+                        Escuta eventos de edição no Google Sheets, renderiza recibos em PDF estilizados com HTML/CSS e organiza tudo automaticamente em pastas no Google Drive.
+                    </p>
+
+                    <div class="project-highlight-box">
+                        <span class="highlight-label">Impacto técnico:</span>
+                        <span>Geração zero-toque de documentos fiscais/recibos e arquivamento padronizado em nuvem.</span>
+                    </div>
+
+                    <div class="project-footer">
+                        <div class="tags">
+                            <span>JavaScript</span>
+                            <span>Google Apps Script</span>
+                            <span>HTML/CSS</span>
+                            <span>Drive API</span>
+                        </div>
+                        <a href="https://github.com/RenanBersot/AutoReceipt-Google-Apps-Script" target="_blank" rel="noopener noreferrer" class="btn-project">
+                            <i class="fab fa-github"></i> Ver Código
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Projeto 3: TCC -->
+                <article class="project-card spotlight-card reveal-up" data-category="academico">
+                    <div class="project-top">
+                        <span class="project-badge">Projeto Final • ISERJ/FAETEC</span>
+                        <a href="https://github.com/RenanBersot/TCCENSINOTECNICO" target="_blank" rel="noopener noreferrer" class="project-icon-btn" aria-label="Abrir repositório TCC Ensino Técnico no GitHub">
+                            <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+
+                    <h3>TCC Ensino Técnico</h3>
+                    <p>
+                        Trabalho de Conclusão de Curso desenvolvido para a formação técnica em Informática no ISERJ/FAETEC, reunindo modelagem, documentação e implementação prática.
+                    </p>
+
+                    <div class="project-footer">
+                        <div class="tags">
+                            <span>TCC</span>
+                            <span>Arquitetura</span>
+                            <span>Informática</span>
+                        </div>
+                        <a href="https://github.com/RenanBersot/TCCENSINOTECNICO" target="_blank" rel="noopener noreferrer" class="btn-project">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Projeto 4: Jogo da Velha -->
+                <article class="project-card spotlight-card reveal-up" data-category="academico">
+                    <div class="project-top">
+                        <span class="project-badge">Front-End &amp; Matrizes</span>
+                        <a href="https://github.com/RenanBersot/JogoDaVelha" target="_blank" rel="noopener noreferrer" class="project-icon-btn" aria-label="Abrir repositório Jogo da Velha no GitHub">
+                            <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+
+                    <h3>Jogo da Velha</h3>
+                    <p>
+                        Implementação interativa do clássico Jogo da Velha voltada ao domínio de manipulação de matrizes, controle de estado e algoritmos de verificação de vitória.
+                    </p>
+
+                    <div class="project-footer">
+                        <div class="tags">
+                            <span>Front-End</span>
+                            <span>Algoritmos</span>
+                            <span>Matrizes</span>
+                        </div>
+                        <a href="https://github.com/RenanBersot/JogoDaVelha" target="_blank" rel="noopener noreferrer" class="btn-project">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Projeto 5: Jogo do Adivinha -->
+                <article class="project-card spotlight-card reveal-up" data-category="academico">
+                    <div class="project-top">
+                        <span class="project-badge">Lógica &amp; Algoritmos</span>
+                        <a href="https://github.com/RenanBersot/JogoDoAdivinha" target="_blank" rel="noopener noreferrer" class="project-icon-btn" aria-label="Abrir repositório Jogo do Adivinha no GitHub">
+                            <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+
+                    <h3>Jogo do Adivinha</h3>
+                    <p>
+                        Aplicação interativa focada no aprimoramento de lógica de programação, estruturas condicionais, laços de repetição e validação de entradas.
+                    </p>
+
+                    <div class="project-footer">
+                        <div class="tags">
+                            <span>Java / JS</span>
+                            <span>Lógica</span>
+                            <span>Game Dev</span>
+                        </div>
+                        <a href="https://github.com/RenanBersot/JogoDoAdivinha" target="_blank" rel="noopener noreferrer" class="btn-project">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 04. JORNADA (EXPERIÊNCIA + FORMAÇÃO + CERTIFICADOS) -->
+        <section id="jornada" class="section-container">
+            <div class="section-header reveal-up">
+                <span class="section-eyebrow">04 // TRAJETÓRIA &amp; CREDENCIAIS</span>
+                <h2>Experiência e Formação</h2>
+                <p class="section-subtitle">Combinação de vivência profissional real em T.I. com formação técnica e acadêmica sólida.</p>
+            </div>
+
+            <div class="journey-columns">
+                <!-- Coluna Experiência -->
+                <div class="journey-group reveal-up">
+                    <h3 class="journey-group-title">
+                        <i class="fas fa-briefcase"></i> Experiência Profissional
+                    </h3>
+
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-meta">
+                                <span class="timeline-tag timeline-tag-active">2026 – Atual</span>
+                                <span class="timeline-org">Bervel Imóveis</span>
+                            </div>
+                            <h4>Auxiliar de Escritório e Suporte de TI</h4>
+                            <p>
+                                Desenvolvimento e aplicação de scripts e automações para otimizar rotinas administrativas e conferência
+                                documental; suporte técnico de hardware, redes e sistemas internos; gestão de dados operacionais e resolução ágil de chamados.
+                            </p>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-meta">
+                                <span class="timeline-tag">528h Concluídas</span>
+                                <span class="timeline-org">ISERJ / FAETEC (Direção)</span>
+                            </div>
+                            <h4>Estagiário de TI e Suporte Administrativo</h4>
+                            <p>
+                                Gerenciamento e manutenção do banco de dados da biblioteca escolar, suporte técnico geral (hardware e sistemas),
+                                colaboração com equipes multidisciplinares em novas funcionalidades e desenvolvimento de identificação institucional.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Formação -->
+                <div class="journey-group reveal-up">
+                    <h3 class="journey-group-title">
+                        <i class="fas fa-graduation-cap"></i> Formação Acadêmica
+                    </h3>
+
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-meta">
+                                <span class="timeline-tag timeline-tag-active">3/8 Período • Cursando</span>
+                                <span class="timeline-org">UVA — Campus Tijuca</span>
+                            </div>
+                            <h4>Bacharelado em Engenharia de Software</h4>
+                            <p>
+                                Graduação na Universidade Veiga de Almeida com foco em arquitetura de sistemas, estrutura de dados,
+                                algoritmos, engenharia de requisitos e boas práticas de desenvolvimento.
+                            </p>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-meta">
+                                <span class="timeline-tag">Concluído em 2025</span>
+                                <span class="timeline-org">ETE República (ISERJ/FAETEC)</span>
+                            </div>
+                            <h4>Técnico em Informática</h4>
+                            <p>
+                                Formação técnica completa abrangendo programação, modelagem de banco de dados, montagem e manutenção de hardware,
+                                redes de computadores e sistemas operacionais.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificações -->
+            <div class="cert-section reveal-up">
+                <div class="cert-section-header">
+                    <h3><i class="fas fa-award"></i> Certificações e Cursos</h3>
+                    <span class="cert-hint">Clique nas credenciais com ícone externo para abrir o certificado</span>
+                </div>
+
+                <div class="cert-grid">
+                    <a href="https://drive.google.com/file/d/1inAhQwo3xBw4qnqQHKV7DF5G2HmFgdgo/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="cert-card spotlight-card">
+                        <div class="cert-icon"><i class="fas fa-brain"></i></div>
+                        <div class="cert-info">
+                            <span class="cert-issuer">IBM &amp; Cisco</span>
+                            <strong>Fundamentos de IA</strong>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square cert-external"></i>
+                    </a>
+
+                    <a href="https://drive.google.com/file/d/1F4AVrcOEZ-4EOBnuzszP45OviptiYp9G/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-card spotlight-card">
+                        <div class="cert-icon"><i class="fas fa-laptop-code"></i></div>
+                        <div class="cert-info">
+                            <span class="cert-issuer">Alura &amp; Google</span>
+                            <strong>Imersão Eng. de Software: Dev na Era da IA</strong>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square cert-external"></i>
+                    </a>
+
+                    <a href="https://drive.google.com/file/d/1T19LrB8yDml1kSR-S36cmIB1cCMt4izO/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="cert-card spotlight-card">
+                        <div class="cert-icon"><i class="fas fa-database"></i></div>
+                        <div class="cert-info">
+                            <span class="cert-issuer">Fundação Bradesco</span>
+                            <strong>Modelagem de Dados</strong>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square cert-external"></i>
+                    </a>
+
+                    <a href="https://drive.google.com/file/d/1vuBZ3Bd2lQRuthQfHPmmmRkCHUtOLutz/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="cert-card spotlight-card">
+                        <div class="cert-icon"><i class="fab fa-linux"></i></div>
+                        <div class="cert-info">
+                            <span class="cert-issuer">Cisco Networking Academy</span>
+                            <strong>Linux Unhatched</strong>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square cert-external"></i>
+                    </a>
+
+                    <a href="https://drive.google.com/file/d/19yRWxwNyHeC4nCU2aPlG8krJMesUBLWl/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="cert-card spotlight-card">
+                        <div class="cert-icon"><i class="fas fa-microchip"></i></div>
+                        <div class="cert-info">
+                            <span class="cert-issuer">Cisco Networking Academy</span>
+                            <strong>Fundamentos do Hardware</strong>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square cert-external"></i>
+                    </a>
+
+                    <a href="https://drive.google.com/file/d/1onVDzNdUK97GBSwGUCB3VDmxl2Z3oaJL/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="cert-card spotlight-card">
+                        <div class="cert-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="cert-info">
+                            <span class="cert-issuer">Barkus &amp; BlackRock</span>
+                            <strong>Educação Financeira</strong>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square cert-external"></i>
+                    </a>
+
+                    <div class="cert-card cert-card-static spotlight-card">
+                        <div class="cert-icon"><i class="fas fa-network-wired"></i></div>
+                        <div class="cert-info">
+                            <span class="cert-issuer">Cisco Networking Academy</span>
+                            <strong>Cisco Packet Tracer (Redes)</strong>
+                        </div>
+                    </div>
+
+                    <div class="cert-card cert-card-static spotlight-card">
+                        <div class="cert-icon"><i class="fas fa-terminal"></i></div>
+                        <div class="cert-info">
+                            <span class="cert-issuer">Formação Complementar</span>
+                            <strong>Programação (Básico e Intermediário)</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05. CONTATO -->
+        <section id="contato" class="section-container">
+            <div class="contact-bento bento-card spotlight-card reveal-up">
+                <div class="contact-info">
+                    <span class="section-eyebrow">05 // CONTATO</span>
+                    <h2>Vamos conversar?</h2>
+                    <p>
+                        Procuro oportunidade de Estágio ou Desenvolvimento Júnior. Fique à vontade para enviar uma mensagem pelo
+                        formulário, chamar direto no WhatsApp ou baixar meu currículo completo.
+                    </p>
+
+                    <div class="contact-channels">
+                        <button type="button" class="channel-card channel-btn" id="btn-copy-email" data-email="renanbersotempresa@gmail.com">
+                            <div class="channel-icon"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <strong>renanbersotempresa@gmail.com</strong>
+                                <span id="copy-email-hint">Clique para copiar o e-mail</span>
+                            </div>
+                            <i class="far fa-copy channel-arrow" id="copy-email-icon"></i>
+                        </button>
+
+                        <a href="https://wa.me/5521979927122" target="_blank" rel="noopener noreferrer" class="channel-card">
+                            <div class="channel-icon channel-icon-emerald"><i class="fab fa-whatsapp"></i></div>
+                            <div>
+                                <strong>WhatsApp • (21) 97992-7122</strong>
+                                <span>Conversar diretamente pelo WhatsApp</span>
+                            </div>
+                            <i class="fas fa-arrow-right channel-arrow"></i>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/renan-pereira-bersot-5aa557323/" target="_blank" rel="noopener noreferrer" class="channel-card">
+                            <div class="channel-icon"><i class="fab fa-linkedin-in"></i></div>
+                            <div>
+                                <strong>LinkedIn</strong>
+                                <span>linkedin.com/in/renan-pereira-bersot</span>
+                            </div>
+                            <i class="fas fa-arrow-right channel-arrow"></i>
+                        </a>
+
+                        <a href="curriculo-renan-bersot.pdf" download="Curriculo-Renan-Bersot.pdf" class="channel-card">
+                            <div class="channel-icon"><i class="fas fa-file-pdf"></i></div>
+                            <div>
+                                <strong>Currículo em PDF</strong>
+                                <span>Baixar versão completa de 1 página</span>
+                            </div>
+                            <i class="fas fa-download channel-arrow"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <form id="form-contato" class="form-container" novalidate>
+                    <div class="form-group">
+                        <label for="nome">Nome</label>
+                        <input type="text" id="nome" name="nome" placeholder="Seu nome ou empresa" autocomplete="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" placeholder="seu@email.com" autocomplete="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensagem">Mensagem</label>
+                        <textarea id="mensagem" name="mensagem" rows="4" placeholder="Conte sobre a vaga, projeto ou ideia..." required></textarea>
+                    </div>
+
+                    <div id="form-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+
+                    <button type="submit" class="btn btn-primary btn-submit" id="btn-enviar">
+                        <span>Enviar Mensagem</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
 
     <footer>
-        <p>Renan Bersot &copy; 2026 | Engenharia de Software UVA</p>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="logo-prompt">&gt;_</span>renan<span>.dev</span>
+                <p>Engenharia de Software (UVA) • ISERJ/FAETEC</p>
+            </div>
+            <p class="footer-copy">&copy; 2026 Renan Bersot. Todos os direitos reservados.</p>
+        </div>
     </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
